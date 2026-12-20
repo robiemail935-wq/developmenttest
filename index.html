@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="ROBIX STUDIO — visual web development editor">
+  <title>ROBIX STUDIO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ROBIX Studio home">
+        <span class="brand-mark">R</span>
+        <span class="brand-copy"><strong>ROBIX</strong><small>STUDIO</small></span>
+      </a>
+      <div class="project-title"><span class="live-dot"></span><span id="projectName">Untitled Project</span><span class="save-state" id="saveState">Saved locally</span></div>
+      <div class="top-actions">
+        <button class="btn btn-quiet mobile-panel-btn" id="leftPanelToggle" title="Open elements">☷ <span>Elements</span></button>
+        <button class="btn btn-quiet mobile-panel-btn" id="rightPanelToggle" title="Open inspector">☷ <span>Inspector</span></button>
+        <button class="btn btn-quiet" id="undoBtn" title="Undo (Ctrl+Z)">↶</button>
+        <button class="btn btn-quiet" id="redoBtn" title="Redo (Ctrl+Y)">↷</button>
+        <button class="btn btn-quiet" id="previewBtn">▶ <span>Preview</span></button>
+        <button class="btn btn-primary" id="exportBtn">Export HTML <span>↗</span></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-panel panel" id="leftPanel">
+        <div class="panel-heading"><div><span class="eyebrow">BUILD</span><h2>Elements</h2></div><button class="icon-btn close-mobile" id="closeLeft" aria-label="Close elements">×</button></div>
+        <label class="search-box"><span>⌕</span><input id="elementSearch" type="search" placeholder="Find element..."></label>
+        <div class="element-grid" id="elementGrid">
+          <button class="element-add" data-add="heading"><span class="element-icon">T</span><span>Heading</span></button>
+          <button class="element-add" data-add="text"><span class="element-icon">¶</span><span>Text</span></button>
+          <button class="element-add" data-add="button"><span class="element-icon">▰</span><span>Button</span></button>
+          <button class="element-add" data-add="shape"><span class="element-icon">◧</span><span>Shape</span></button>
+          <button class="element-add" data-add="image"><span class="element-icon">▧</span><span>Image</span></button>
+          <button class="element-add" data-add="badge"><span class="element-icon">◇</span><span>Badge</span></button>
+          <button class="element-add" data-add="divider"><span class="element-icon">━</span><span>Divider</span></button>
+          <button class="element-add" data-add="input"><span class="element-icon">▤</span><span>Input</span></button>
+          <button class="element-add" data-add="overlay"><span class="element-icon">▧</span><span>Overlay</span></button>
+        </div>
+        <div class="panel-separator"></div>
+        <div class="section-title"><h3>Layers</h3><span id="layerCount">0 ITEMS</span></div>
+        <div class="layer-list" id="layerList" aria-label="Layers"></div>
+        <div class="left-panel-footer"><span class="keyboard-hint">TIP</span><p>Select an element on the canvas to edit its style and behavior.</p></div>
+      </aside>
+
+      <section class="center-panel">
+        <div class="canvas-toolbar">
+          <div class="canvas-breadcrumb"><span>Pages</span><b>/</b><strong>Home</strong></div>
+          <div class="device-switch" role="group" aria-label="Preview size">
+            <button class="device-btn active" data-device="desktop" title="Desktop">▰</button>
+            <button class="device-btn" data-device="tablet" title="Tablet">▯</button>
+            <button class="device-btn" data-device="mobile" title="Mobile">▯</button>
+          </div>
+          <div class="zoom-control"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="Zoom in">+</button></div>
+        </div>
+        <div class="canvas-area" id="canvasArea">
+          <div class="canvas-ruler-label">CANVAS · <span id="canvasSizeLabel">DESKTOP 1440</span></div>
+          <div class="stage-wrap" id="stageWrap">
+            <div class="stage" id="stage" aria-label="Design canvas">
+              <div class="stage-hint" id="emptyHint">Add an element from the left panel to start creating.</div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <div class="bottom-left"><span class="status-indicator"></span><span id="statusText">Ready to create</span></div>
+          <div class="bottom-right"><span id="elementStatus">No element selected</span><span class="separator-dot">·</span><span>ROBIX ENGINE 1.0</span></div>
+        </div>
+      </section>
+
+      <aside class="right-panel panel" id="rightPanel">
+        <div class="panel-heading"><div><span class="eyebrow">CUSTOMIZE</span><h2>Inspector</h2></div><button class="icon-btn close-mobile" id="closeRight" aria-label="Close inspector">×</button></div>
+        <div class="inspector-tabs">
+          <button class="inspector-tab active" data-tab="design">Design</button>
+          <button class="inspector-tab" data-tab="interaction">Interaction</button>
+          <button class="inspector-tab" data-tab="animation">Animation</button>
+        </div>
+        <div class="inspector-content" id="inspectorContent">
+          <div class="empty-inspector"><div class="empty-inspector-icon">✳</div><strong>Select an element</strong><p>Choose an element on the canvas or in Layers to customize it.</p></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="overlay" id="mobileOverlay"></div>
+  <div class="modal-backdrop hidden" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeExport" aria-label="Close">×</button>
+      <div class="modal-symbol">↗</div>
+      <span class="eyebrow">READY TO SHIP</span>
+      <h2 id="exportTitle">Export your creation</h2>
+      <p>Your design will be converted into a standalone webpage with its styles, animations and interactions.</p>
+      <label class="field-label" for="exportFileName">File name</label>
+      <input class="text-input" id="exportFileName" value="robix-website" maxlength="60">
+      <div class="export-options">
+        <button class="export-choice selected" id="singleExport"><strong>Single HTML</strong><small>One portable .html file</small></button>
+        <button class="export-choice" id="projectExport"><strong>Project files</strong><small>HTML + CSS + JavaScript</small></button>
+      </div>
+      <button class="btn btn-primary export-confirm" id="confirmExport">Download HTML <span>↓</span></button>
+      <div class="modal-footnote">Export runs locally in your browser. No upload required.</div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
